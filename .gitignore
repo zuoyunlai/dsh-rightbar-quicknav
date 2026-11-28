@@ -18,3 +18,5 @@ _*.mjs
 
 # 本地 profile 联动（开发时 pnpm link 会生成）
 pnpm-lock.yaml
+# dsh project-memory 缓存（不入库）
+.dsh-project-memory/

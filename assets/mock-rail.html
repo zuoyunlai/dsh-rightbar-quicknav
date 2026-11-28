@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1264px;
+    background: #0a0b0d;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #e8eaed;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { padding: 30px 34px 24px; }
+
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+  .head .left { font-size: 19px; color: #c8ccd2; }
+  .head .left b { color: #6f9dff; font-weight: 600; }
+  .head .right { font-size: 13px; color: #5d626b; }
+
+  .panels { display: flex; gap: 26px; }
+  .col { flex: 1; min-width: 0; }
+
+  .panel {
+    position: relative;
+    height: 604px;
+    border-radius: 13px;
+    background: #121316;
+    border: 1px solid rgba(255, 255, 255, .055);
+    overflow: hidden;
+  }
+  .topbar {
+    height: 50px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px 0 15px;
+    background: #17181c;
+    border-bottom: 1px solid rgba(255, 255, 255, .045);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #2b2d33; }
+  .toggle {
+    width: 26px; height: 26px; border-radius: 7px;
+    display: grid; place-items: center; color: #b9bec7; background: #23252b;
+    outline: 1px solid rgba(111, 157, 255, .5); outline-offset: 1px;
+  }
+  .content {
+    position: absolute; inset: 50px 0 0 0;
+    background: radial-gradient(760px 320px at 82% -10%, rgba(111, 157, 255, .075), transparent 62%), #121316;
+  }
+
+  /* ===== 轨道：真实 36px 宽，这里按 2× 放大（72px）以便正文看清 ===== */
+  .rail {
+    position: absolute;
+    right: 18px;
+    top: 34px;
+    width: 72px;
+    padding: 8px;
+    border-radius: 15px;
+    background: #1b1c1f;
+    border: 1px solid rgba(255, 255, 255, .10);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .item {
+    width: 52px; height: 52px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    color: #8a8f98;
+  }
+  .item.on { background: rgba(127, 127, 127, .16); color: #f5f6f7; }
+  .sep { width: 34px; height: 2px; margin: 5px 0; background: rgba(255, 255, 255, .13); }
+  svg { display: block; }
+
+  /* ===== 气泡：无边框、单行、底色比轨道浅一档、右指尖头 ===== */
+  .tip {
+    position: absolute;
+    right: calc(100% + 11px);
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 22px;
+    line-height: 1.3;
+    padding: 9px 16px;
+    border-radius: 13px;
+    background: #323335;
+    color: #f5f6f7;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+  }
+  .tip::after {
+    content: '';
+    position: absolute;
+    left: 100%; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #323335;
+    border-right: 0;
+  }
+  .anchor { position: relative; }
+
+  .cap { margin-top: 16px; text-align: center; font-size: 18px; color: #9aa0a6; }
+  .cap b { color: #e8eaed; font-weight: 600; }
+  .cap .sub { display: block; margin-top: 6px; font-size: 13px; color: #6b7078; }
+
+  .foot { margin-top: 16px; font-size: 12.5px; color: #565b63; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="left">DeepSeek Harness · <b>右侧栏快捷导航</b></div>
+    <div class="right">示意图：轨道按 2× 放大，尺寸取自插件真实参数</div>
+  </div>
+
+  <div class="panels">
+
+    <!-- 收起态 -->
+    <div class="col">
+      <div class="panel">
+        <div class="topbar">
+          <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="toggle">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="M9.6 2.8v10.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="content">
+          <div class="rail">
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="2.6" width="12.8" height="10.8" rx="2"/><circle cx="5.2" cy="6.1" r="1.05"/><path d="M2.2 11.9l3.3-3 2.3 1.8 2.3-2.3 3.3 3.1"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2h4.6L12 5.2V14H4.2z"/><path d="M8.6 2v3.3H12"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.8" cy="3.6" r="1.3"/><circle cx="4.8" cy="12.4" r="1.3"/><circle cx="11.2" cy="6.2" r="1.3"/><path d="M4.8 4.9v6.2"/><path d="M11.2 7.5v.9a2.4 2.4 0 0 1-2.4 2.4H6.1"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>收起态</b> · 只露 3 格<span class="sub">平时几乎不占注意力</span></div>
+    </div>
+
+    <!-- 悬停展开 + 气泡 -->
+    <div class="col">
+      <div class="panel">
+        <div class="topbar">
+          <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="toggle">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="M9.6 2.8v10.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="content">
+          <div class="rail">
+            <div class="anchor">
+              <div class="item on"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="2.6" width="12.8" height="10.8" rx="2"/><circle cx="5.2" cy="6.1" r="1.05"/><path d="M2.2 11.9l3.3-3 2.3 1.8 2.3-2.3 3.3 3.1"/></svg></div>
+              <div class="tip">图像工作台</div>
+            </div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2h4.6L12 5.2V14H4.2z"/><path d="M8.6 2v3.3H12"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.8" cy="3.6" r="1.3"/><circle cx="4.8" cy="12.4" r="1.3"/><circle cx="11.2" cy="6.2" r="1.3"/><path d="M4.8 4.9v6.2"/><path d="M11.2 7.5v.9a2.4 2.4 0 0 1-2.4 2.4H6.1"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="3" width="12.8" height="10" rx="2"/><path d="M4.6 6.6l1.9 1.7-1.9 1.7"/><path d="M8.6 10.4h3"/></svg></div>
+            <div class="sep"></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 4.3l1.3 1.3 2-2.1"/><path d="M2.8 11l1.3 1.3 2-2.1"/><path d="M9 4.8h4.2"/><path d="M9 11.5h4.2"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.3c0-.9 2.4-1.6 5.4-1.6s5.4.7 5.4 1.6"/><path d="M2.6 4.3v7.4c0 .9 2.4 1.6 5.4 1.6s5.4-.7 5.4-1.6V4.3"/><path d="M2.6 8c0 .9 2.4 1.6 5.4 1.6s5.4-.7 5.4-1.6"/></svg></div>
+            <div class="item"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.1"/><path d="M1.9 8h12.2"/><path d="M8 1.9c2.3 2.5 2.3 9.7 0 12.2"/><path d="M8 1.9c-2.3 2.5-2.3 9.7 0 12.2"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>悬停</b> · 展开右侧栏全部标签<span class="sub">悬停某格浮出标题，点击一步直达</span></div>
+    </div>
+
+  </div>
+
+  <div class="foot">真实尺寸：轨道宽 36px · 每格 26px · 图标 16px · 距视口右缘 10px · 宿主按钮下方 50px</div>
+</div>
+</body>
+</html>
